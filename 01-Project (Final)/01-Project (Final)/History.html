@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Savantika - About Us</title>
+    <link rel="icon" href= "pics/Logo/logo-icon.ico" type="image/x-icon"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="Savantika.css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:600" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+  <div>
+    <!-- NavBar -->
+    <nav>
+      <div>
+        <!-- NavBar Logo-->
+        <img src="pics/Logo/logo.png">
+      </div>
+      <div>
+
+        <!-- Menu -->
+        <div class="dropdown">
+          <a>Others &#x25BE;</a>
+          <div class="dropdown-content">
+            <ul><a href="SignIn.html">Sign in</a></ul>
+            <ul><a href="Recipes.html">Recipes</a></ul>
+            <ul class="active"><a href="History.html">About Us</a></ul>
+          </div>
+        </div>
+
+        <!-- NavBar Pages-->
+        <div class="VIP">
+          <a class="UnderLine_VIP" href="VIP.html">&#x1F451; VIP</a>
+        </div>
+        <a class="UnderLine" href="Menu.html">Menu</a>
+        <a class="UnderLine active" href="Home.html">Home</a>                
+      </div>
+    </nav>
+
+    <link rel="stylesheet" href="History.css">
+    <section class="history">
+        <h1>The Journey of Savantika: A Chronicle of Innovation</h1>
+
+        <div class="history2">
+            <div class="item">
+            <div class="item-content">
+            <p>
+                <p>In April 20 1969, Joe Mississian and Wissam Maaloof founded Savantika, daring to dream beyond conventions.</p>
+
+                <p> Fueled by unwavering determination, they assembled a diverse team of innovators, each contributing a unique piece to Savantika's foundation.</p>
+
+                <p>With a blend of passion, expertise, and a touch of randomness, Savantika emerged as a testament to limitless possibilities.</p>
+
+                <p>The first headquarters, depicted on the right, stood as a symbol of the audacious spirit defining Savantika for decades to come.</p>
+            </p>
+            </div>  
+            <img src="Building.png" alt="Founding Building">
+        </div>
+    </div>
+    <hr>
+
+    <div class="history2">
+            <div class="item2">
+                <div class="SubTitle">
+            <h1 >Financial Milestones</h1>
+                </div>
+             </div>
+        </div>
+    </section>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      google.charts.load('current', {'packages':['corechart']});
+      google.charts.setOnLoadCallback(drawChart);
+
+      function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+          ['Year', 'Sales', 'Expenses'],
+          ['1969',  1000,      400],
+          ['1979',  1170,      460],
+          ['1989',  660,       1120],
+          ['1999',  1030,      540]
+        ]);
+
+        var options = {
+          title: 'Savantikas Growth',
+          curveType: 'function',
+          legend: { position: 'bottom' }
+        };
+
+        var chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
+
+        chart.draw(data, options);
+      }
+    </script>
+    <div class="container">
+
+      
+    <div id="curve_chart" class="linechart">
+      
+    </div>
+    
+  
+    <p>
+        Over the years, Savantika has consistently achieved remarkable financial success. The graph below
+        illustrates
+        the impressive journey of profit growth, showcasing the company's resilience and strategic acumen.
+    </p>   
+      
+</div>
+  </div>
+  <div class="container2">
+  <p style="text-align: center; background-color:#5f5335;">Check out our social platforms down below! Support us and help us improve our website as we would love your feedback.</p>
+    <a href="http://facebook.com" class="fa fa-facebook"></a>
+    <a href="http://twitter.com" class="fa fa-twitter"></a>
+    <a href="http://instagram.com" class="fa fa-instagram"></a>
+    <a href="https://open.spotify.com/playlist/5Ov8TLVdiPwhmYqusjs0wd?si=46270e0136e74fa9" class="fa fa-spotify"></a>
+    <a href="http://reddit.com" class="fa fa-reddit"></a>
+    <a href="http://snapchat.com" class="fa fa-snapchat"></a>
+  </div>
+</body>
+</html>

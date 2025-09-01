@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!--? Title-->
+    <title>Savantika - Menu</title>
+    <!--? Tab Logo-->
+    <link rel="icon" href= "pics/Logo/logo-icon.ico" type="image/x-icon"> 
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="Script.css">
+    
+  </head>
+  <body>
+    
+    <!--* Cart link -->
+    <div class="cartLink">
+      <button onclick="HideShow()"><img src="pics/icons/shopping-cart.256x237.png"></button>
+      <span>0</span>
+    </div>
+
+    <!--* Cart form -->
+    <div class="cart" id="cart">
+      <div class="generalContainer">
+        <h1>Your Cart</h1>
+        <div class="gridContainer">
+          <div class="products"> <!--? Products in Cart -->
+
+            <div class="listCart">
+            
+            </div>
+
+            <h3 class="totaltxt">Your Total is:</h3>
+            <h3 class="totalBill" id="totalBill">0 $</h3>
+
+          </div>
+          
+          <form id="submitForm"><!--? Info Filling Form -->
+
+            <div class="input-container">
+              <input type="text" id="fullName" required>
+              <label for="fullName" class="label">Full Name*</label>
+              <div class="underline"></div>
+            </div>
+            <div class="input-container">
+              <input type="text" id="phoneNumber" onkeypress="return isNumberKey(event)" required>
+              <label for="phoneNumber" class="label">Phone Number*</label>
+              <div class="underline"></div>
+            </div>
+
+            <div class="cashOrCard">
+              
+              <div class="cashOrCardRadio">
+                <input type="radio" id="payCard" name="Cash_Card" value="Card" onchange="showCardInfo(this)" checked="checked">
+                <label for="payCard">Pay By Card</label>
+                <input type="radio" id="payCash" name="Cash_Card" value="Cash" onchange="showCardInfo(this)">
+                <label for="payCash">Pay By Cash</label>
+              </div>
+
+              <div id="card" class="card">
+                
+                <div class="input-container">
+                  <input type="text" id="cardNumber" onkeypress="return isNumberKey(event)" required>
+                  <label for="cardNumber" class="label">Card Number*</label>
+                  <div class="underline"></div>
+                </div>
+
+                <div class="gridContainer">
+                  <div class="input-container">
+                    <input type="text" id="cardExpiry" placeholder="MM/YYYY" onkeypress="return isNumberKeyMonth(event)" required>
+                    <label for="cardExpiry" class="label">Expiry Date*</label>
+                    <div class="underline"></div>
+                  </div>
+                  <div class="input-container">
+                    <input type="text" id="cardCVV" onkeypress="return isNumberKey(event)" required>
+                    <label for="cardCVV" class="label">CVV*</label>
+                    <div class="underline"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+    
+            <div class="input-container">
+              <textarea id="additionalNotes" placeholder="None"></textarea>
+              <label for="additionalNotes" class="label">Additional Notes</label>
+              <div class="underline"></div>
+            </div>
+            <div class="input-container">
+              <textarea id="address" required></textarea>
+              <label for="address" class="label">Address*</label>
+              <div class="underline"></div>
+            </div>
+
+            <div class="btn">
+              <button type="submit" id="submit-btn" onclick="checkOut()">Check Out</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!--* NavBar-->
+    <nav>
+      <div>
+        <!--* NavBar Logo-->
+        <img src="pics/Logo/logo.png">
+      </div>
+      <div>
+
+        <!--* Menu -->
+        <div class="dropdown">
+          <a>Others &#x25BE;</a>
+          <div class="dropdown-content">
+            <ul><a href="SignIn.html">Sign in</a></ul>
+            <ul><a href="Recipes.html">Recipes</a></ul>
+            <ul><a href="History.html">About Us</a></ul>
+          </div>
+        </div>
+
+        <!--* NavBar Pages-->
+        <div class="VIP">
+          <a class="UnderLine_VIP" href="VIP.html">&#x1F451; VIP</a> <!-- ♛  &#x2605; -->
+        </div>
+        <a class="UnderLine active" href="Menu.html">Menu</a>
+        <a class="UnderLine" href="Home.html">Home</a>                
+      </div>
+    </nav>
+
+    <!--* Menu Intro -->
+    <div class="Intro">
+      <div class="gridContainer">
+        <div class="welTxt">
+          <h1>Flavors Unleashed</h1>
+          <p><br>Savor the extraordinary! Our food and beverages are a symphony of flavors, a dance on the taste buds that promises pure delight. Each mouthful is a bite of heaven.<br>Come indulge in the exquisite at its finest.<br><br></p>
+        </div>
+        <div>
+          <img src="pics/pub-pizza-beers.jpg">
+        </div>
+      </div>
+    </div>
+
+    <!--* Home talk-->
+    <div class="menuMenu">
+      <div class="generalContainer">
+        <h1>Feast & Sip</h1>
+        <div class="gridContainer">
+          <img src="pics/pub-food.png">
+          <p>We invite you to elevate your experience with our carefully curated menu, where each dish is a masterpiece, and every sip tells a story. From flavorful appetizers that awaken your taste buds to expertly crafted cocktails and a delightful array of main courses, we promise a symphony of tastes that will leave you craving for more. Join us for an unforgettable adventure where the art of dining and the joy of libations converge in perfect harmony.<br><br></p>
+        </div>
+        
+        <!--* The Menu -->
+        
+        <div class="searchGrid">
+          <div class="gridContainer">
+            <h1>Our Menu</h1>
+            <div class="search-box">
+              <i><img src="pics/icons/magnifying-glass.256x256.png"></i>
+              <input type="text" placeholder="Search Our Menu">
+            </div>
+          </div>
+        </div>
+        
+        <div class="buttonGrid">
+          <button><a href="#Appetizers">Appetizers</a></button>
+          <button><a href="#Meals">Meals</a></button>
+          <button><a href="#Deserts">Deserts</a></button>
+          <button><a href="#Drinks">Drinks</a></button>
+          <button><a href="#Mocktails">Mocktails</a></button>
+          <button><a href="#Bottles">Bottles</a></button>
+        </div>
+        
+        <!--? Appetizers -->
+        <div class="foodType" id="Appetizers">
+          <h2>Appetizers</h2>
+        </div>
+        
+        <div class="photogrid">
+
+          <div class="photoitem" data-title="Loaded Nachos">
+            <div class="photo">
+              <img src="pics/Menu/pub-loaded-nachos.JPG">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Loaded Nachos. ( $8.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Loaded Nachos" data-price="8.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Crispy tortilla chips piled high with melted cheese, jalapeños, guacamole, sour cream, seasoned ground beef, and black beans.</p>
+            </div>
+          </div>
+
+          <div class="photoitem" data-title="Chicken Wings">
+            <div class="photo">
+              <img src="pics/Menu/pub-Chicken-Wings.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Chicken Wings. ( 10 pcs - $12.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Chicken Wings" data-price="12.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Choose your sauce: Buffalo, BBQ, Honey Mustard, Teriyaki, or Mango Habanero. Served with celery sticks and blue cheese dressing.</p>
+            </div>
+          </div>
+
+          <div class="photoitem" data-title="Spinach Artichoke Dip">
+            <div class="photo">
+              <img src="pics/Menu/pub-Spinach-Artichoke-Dip.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Spinach Artichoke Dip. ( $9.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Spinach Artichoke Dip" data-price="9.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Creamy spinach and artichoke dip served with tortilla chips, fresh vegetable sticks, and warm pita bread.</p>
+            </div>
+          </div>
+
+          <div class="photoitem" data-title="Stuffed Jalapeños">
+            <div class="photo">
+              <img src="pics/Menu/pub-Stuffed-Jalapeños.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Stuffed Jalapeños. ( $7.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Stuffed Jalapeños" data-price="7.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Jalapeño peppers filled with cream cheese, wrapped in bacon, and baked to perfection. Served with raspberry chipotle sauce.</p>
+            </div>
+          </div>
+          
+        </div>
+
+        <!--? Pizzas & Sandwiches -->
+        <div class="foodType" id="Meals">
+          <h2>Meals</h2>
+        </div>
+        
+        <div class="photogrid">
+
+          <div class="photoitem" data-title="Classic Beef Burger">
+            <div class="photo">
+              <img src="pics/Menu/pub-classic-beef-burger.avif">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Classic Beef Burger. ( $9.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Classic Beef Burger" data-price="9.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>100% Angus beef patty, lettuce, tomato, onion, pickles, your choice of cheese, and a secret house sauce on a toasted brioche bun.</p>
+            </div>
+          </div>
+
+          <div class="photoitem" data-title="BBQ Bacon Burger">
+            <div class="photo">
+              <img src="pics/Menu/pub-BBQ-Bacon-Burger.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                BBQ Bacon Burger. ( $11.99 )
+                <button type="button" onclick="addToCart(this)" data-name="BBQ Bacon Burger" data-price="11.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Angus beef patty topped with crispy bacon, cheddar cheese, BBQ sauce, onion rings, and tangy coleslaw on a pretzel bun.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Veggie Delight Sandwich">
+            <div class="photo">
+              <img src="pics/Menu/pub-veggie-delite.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Veggie Delight Sandwich. ( $10.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Veggie Delight Sandwich" data-price="10.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Grilled portobello mushrooms, roasted red peppers, goat cheese, arugula, and balsamic glaze on a ciabatta roll.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Fish Tacos">
+            <div class="photo">
+              <img src="pics/Menu/pub-fish-tacos.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Fish Tacos. ( $12.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Fish Tacos" data-price="12.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Crispy beer-battered fish fillets topped with slaw, pico de gallo, and chipotle mayo in soft tortillas.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Margherita Pizza">
+            <div class="photo">
+              <img src="pics/Menu/pub-Margherita-Pizza.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Margherita Pizza. ( $13.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Margherita Pizza" data-price="13.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Fresh mozzarella, sliced tomatoes, basil, and a drizzle of balsamic glaze on a thin crust.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Meat Lover's Pizza">
+            <div class="photo">
+              <img src="pics/Menu/pub-Meat-Lover's-Pizza.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Meat Lover's Pizza. ( $15.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Meat Lover's Pizza" data-price="15.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Pepperoni, sausage, bacon, and ground beef on a classic pizza sauce and mozzarella cheese.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Veggie Supreme Pizza">
+            <div class="photo">
+              <img src="pics/Menu/pub-Veggie-Supreme-Pizza.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Veggie Supreme Pizza. ( $14.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Veggie Supreme Pizza" data-price="14.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Mushrooms, bell peppers, red onions, black olives, and fresh spinach on a bed of marinara and mozzarella.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="BBQ Chicken Pizza">
+            <div class="photo">
+              <img src="pics/Menu/pub-BBQ-Chicken-Pizza.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                BBQ Chicken Pizza. ( $14.99 )
+                <button type="button" onclick="addToCart(this)" data-name="BBQ Chicken Pizza" data-price="14.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Grilled chicken, red onions, cilantro, and BBQ sauce on a crispy crust.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Steak Fajitas">
+            <div class="photo">
+              <img src="pics/Menu/pub-Steak-Fajitas.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Steak Fajitas. ( $16.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Steak Fajitas" data-price="16.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Grilled sirloin strips, sautéed bell peppers, onions, and warm tortillas. Served with sour cream, salsa, and a side of cilantro-lime rice.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Shrimp Scampi">
+            <div class="photo">
+              <img src="pics/Menu/pub-Shrimp-Scampi.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Shrimp Scampi. ( $15.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Shrimp Scampi" data-price="15.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Succulent shrimp sautéed in garlic, lemon, and white wine, served over linguine with a side of garlic bread.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Chicken Alfredo">
+            <div class="photo">
+              <img src="pics/Menu/pub-Chicken-Alfredo.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Chicken Alfredo. ( $14.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Chicken Alfredo" data-price="14.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Grilled chicken breast tossed in creamy Alfredo sauce with fettuccine pasta. Garnished with Parmesan and fresh parsley.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Vegetarian Stir-Fry">
+            <div class="photo">
+              <img src="pics/Menu/pub-Vegetarian-Stir-Fry.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Vegetarian Stir-Fry. ( $12.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Vegetarian Stir-Fry" data-price="12.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Assorted vegetables stir-fried with tofu in a savory ginger-soy sauce. Served over steamed jasmine rice.</p>
+            </div>
+          </div> 
+        </div>
+
+        <!--? Deserts -->
+        <div class="foodType" id="Deserts">
+          <h2>Deserts</h2>
+        </div>
+        
+        <div class="photogrid">
+
+          <div class="photoitem" data-title="Banana Foster Sundae">
+            <div class="photo">
+              <img src="pics/Menu/pub-Banana-Foster-Sundae.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Banana Foster Sundae. ( $7.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Banana Foster Sundae" data-price="7.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Vanilla ice cream topped with warm banana foster sauce, whipped cream, chopped nuts, and a cherry on top.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Key Lime Pie">
+            <div class="photo">
+              <img src="pics/Menu/pub-Key-Lime-Pie.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Key Lime Pie. ( $6.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Key Lime Pie" data-price="6.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Tangy key lime custard in a graham cracker crust, topped with whipped cream and lime zest.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Chocolate Hazelnut Tiramisu">
+            <div class="photo">
+              <img src="pics/Menu/pub-Chocolate-Hazelnut-Tiramisu.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Chocolate Hazelnut Tiramisu. ( $8.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Chocolate Hazelnut Tiramisu" data-price="8.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Layers of chocolate-hazelnut mascarpone, espresso-soaked ladyfingers, and cocoa powder.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Apple Crisp">
+            <div class="photo">
+              <img src="pics/Menu/pub-Apple-Crisp.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Apple Crisp. ( $7.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Apple Crisp" data-price="7.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Warm apple filling topped with a cinnamon-oat crumble, served with vanilla ice cream.</p>
+            </div>
+          </div>
+        </div>
+
+        <!--? Drinks -->
+        <div class="foodType" id="Drinks">
+          <h2>Drinks</h2>
+        </div>
+        
+        <div class="photogrid">
+          <div class="photoitem" data-title="Classic Martini">
+            <div class="photo">
+              <img src="pics/Menu/pub-classic-martini.avif">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Classic Martini. ( $10.99 )
+                <button type="button" onclick="addToCart(this)" data-name="lassic Martini" data-price="10.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Premium gin or vodka, dry vermouth, garnished with an olive or lemon twist.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Old Fashioned">
+            <div class="photo">
+              <img src="pics/Menu/pub-Old-Fashioned.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Old Fashioned. ( $12.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Old Fashioned" data-price="12.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Bourbon or rye whiskey, simple syrup, Angostura bitters, and an orange twist.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Margarita">
+            <div class="photo">
+              <img src="pics/Menu/pub-margarita.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Margarita. ( $9.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Margarita" data-price="9.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Tequila, triple sec, lime juice, and simple syrup. Served with a salted rim.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Negroni">
+            <div class="photo">
+              <img src="pics/Menu/pub-Negroni.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Negroni. ( $11.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Negroni" data-price="11.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Gin, sweet vermouth, and Campari, garnished with an orange twist.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Moscow Mule">
+            <div class="photo">
+              <img src="pics/Menu/pub-Moscow-Mule.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Moscow Mule. ( $8.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Moscow Mule" data-price="8.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Vodka, ginger beer, and lime juice, served in a copper mug.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Whiskey Sour">
+            <div class="photo">
+              <img src="pics/Menu/pub-Whiskey-Sour.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Whiskey Sour. ( $10.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Whiskey Sour" data-price="10.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Bourbon, lemon juice, simple syrup, and a cherry garnish.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Piña Colada">
+            <div class="photo">
+              <img src="pics/Menu/pub-Piña-Colada.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Piña Colada. ( $11.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Piña Colada" data-price="11.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>White rum, coconut cream, pineapple juice, blended with ice.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Dark and Stormy">
+            <div class="photo">
+              <img src="pics/Menu/pub-dark-and-stormy.jpeg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Dark and Stormy. ( $9.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Dark and Stormy" data-price="9.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Dark rum, ginger beer, and a splash of lime juice.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Cosmopolitan">
+            <div class="photo">
+              <img src="pics/Menu/pub-Cosmopolitan.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Cosmopolitan. ( $10.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Cosmopolitan" data-price="10.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Vodka, triple sec, cranberry juice, and lime juice.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Kamikaze">
+            <div class="photo">
+              <img src="pics/Menu/pub-Kamikaze.avif">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Kamikaze. ( $8.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Kamikaze" data-price="8.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Vodka, triple sec, and lime juice.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Vodka Cranberry">
+            <div class="photo">
+              <img src="pics/Menu/pub-Vodka-Cranberry.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Vodka Cranberry. ( $7.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Vodka Cranberry" data-price="7.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Vodka and cranberry juice, served over ice.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Craft Beer Flight">
+            <div class="photo">
+              <img src="pics/Menu/pub-Craft-Beer-Flight.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Craft Beer Flight. ( $14.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Craft Beer Flight" data-price="14.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>A selection of four craft beers, served in smaller pours for sampling.</p>
+            </div>
+          </div> 
+        </div>
+
+        <!--? Mocktails -->
+        <div class="foodType" id="Mocktails">
+          <h2>Mocktails</h2>
+        </div>
+        
+        <div class="photogrid">
+
+          <div class="photoitem" data-title="Virgin Mojito">
+            <div class="photo">
+              <img src="pics/Menu/pub-virgin-mojito.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Virgin Mojito. ( $5.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Virgin Mojito" data-price="5.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Fresh mint, lime juice, simple syrup, and soda water.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Fruit Punch">
+            <div class="photo">
+              <img src="pics/Menu/pub-Fruit-Punch.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Fruit Punch. ( $4.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Fruit Punch" data-price="4.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>A refreshing blend of tropical fruit juices with a splash of soda.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Cucumber Cooler">
+            <div class="photo">
+              <img src="pics/Menu/pub-Cucumber-Cooler.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Cucumber Cooler. ( $6.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Cucumber Cooler" data-price="6.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Cucumber slices, lime juice, simple syrup, and soda water.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Berry Lemonade">
+            <div class="photo">
+              <img src="pics/Menu/pub-Berry-Lemonade.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Berry Lemonade. ( $7.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Berry Lemonade" data-price="7.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Mixed berries, lemon juice, simple syrup, and sparkling water. </p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Ginger Spice Fizz">
+            <div class="photo">
+              <img src="pics/Menu/pub-Ginger-Spice-Fizz.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Ginger Spice Fizz. ( $6.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Ginger Spice Fizz" data-price="6.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Ginger syrup, apple juice, lemon juice, and soda water.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Pineapple Paradise">
+            <div class="photo">
+              <img src="pics/Menu/pub-Pineapple-Paradise.jpeg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Pineapple Paradise. ( $5.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Pineapple Paradise" data-price="5.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Pineapple juice, coconut cream, and a splash of orange juice.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Tropical Sunset">
+            <div class="photo">
+              <img src="pics/Menu/pub-Tropical-Sunset.webp">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Tropical Sunset. ( $7.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Tropical Sunset" data-price="7.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Mango puree, passion fruit juice, lime juice, and ginger ale.</p>
+            </div>
+          </div> 
+
+          <div class="photoitem" data-title="Cranberry Citrus Sparkler">
+            <div class="photo">
+              <img src="pics/Menu/pub-Cranberry-Citrus-Sparkler.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>
+                Cranberry Citrus Sparkler. ( $6.99 )
+                <button type="button" onclick="addToCart(this)" data-name="Cranberry Citrus Sparkler" data-price="6.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              </h3>
+              <p>Cranberry juice, orange juice, and sparkling water.</p>
+            </div>
+          </div> 
+        </div>
+
+        <!--? Bottles -->
+        <div class="foodType" id="Bottles">
+          <h2>Bottles (750ml)</h2>
+        </div>
+        
+        <div class="photogrid">
+        
+        
+          <div class="photoitem" data-title="Whiskey Jack Daniel's Old No. 7 Jameson Irish Whiskey">
+            <div class="photo">
+              <img src="pics/Menu/pub-whiskey.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>Whiskey (750 ml):</h3>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Jack Daniel's Old No. 7" data-price="23.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Jack Daniel's Old No. 7. ($25.99)
+              </ul>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Jameson Irish Whiskey" data-price="29.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Jameson Irish Whiskey. ($29.99)
+              </ul>
+              
+            </div>
+          </div>
+
+          <div class="photoitem" data-title="Vodka Grey Goose Vodka Ketel One Vodka">
+            <div class="photo">
+              <img src="pics/Menu/pub-Vodka.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>Vodka (750 ml):</h3>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Grey Goose Vodka" data-price="39.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Grey Goose Vodka. ($39.99)
+              </ul>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Ketel One Vodka" data-price="29.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Ketel One Vodka. ($29.99)
+              </ul>
+              
+            </div>
+          </div>
+
+          <div class="photoitem" data-title="Rum Captain Morgan Original Spiced Rum Bacardi Superior White Rum">
+            <div class="photo">
+              <img src="pics/Menu/pub-rum.jpg">
+            </div>
+            <div class="photo-info">
+              <h3>Rum (750 ml):</h3>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Captain Morgan Original Spiced Rum" data-price="22.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Captain Morgan Original Spiced Rum. ($22.99)
+              </ul>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Bacardi Superior White Rum" data-price="19.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Bacardi Superior White Rum. ($19.99)
+              </ul>
+              
+            </div>
+          </div>
+
+          <div class="photoitem" data-title="Gin Bombay Sapphire Gin Hendrick's Gin">
+            <div class="photo">
+              <img src="pics/Menu/pub-gin.webp">
+            </div>
+            <div class="photo-info">
+              <h3>Gin (750 ml):</h3>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Bombay Sapphire Gin" data-price="20.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Bombay Sapphire Gin. ($29.99)
+              </ul>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Hendrick's Gin" data-price="34.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Hendrick's Gin. ($34.99)
+              </ul>
+
+            </div>
+          </div>
+
+          <div class="photoitem" data-title="Tequila Patrón Silver Tequila Jose Cuervo Especial Gold Tequila">
+            <div class="photo">
+              <img src="pics/Menu/pub-tequila.webp">
+            </div>
+            <div class="photo-info">
+              <h3>Tequila (750 ml):</h3>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Patrón Silver Tequila" data-price="39.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Patrón Silver Tequila. ($39.99)
+              </ul>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Jose Cuervo Especial Gold Tequila" data-price="24.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Jose Cuervo Especial Gold Tequila. ($24.99)
+              </ul>
+
+            </div>
+          </div>
+
+          <div class="photoitem" data-title="Brandy Rémy Martin VSOP Cognac Courvoisier VS Cognac">
+            <div class="photo">
+              <img src="pics/Menu/pub-brandy.webp">
+            </div>
+            <div class="photo-info">
+              <h3>Brandy (750 ml):</h3>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Rémy Martin VSOP Cognac" data-price="54.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Rémy Martin VSOP Cognac. ($54.99)
+              </ul>
+              <ul>
+                <button type="button" onclick="addToCart(this)" data-name="Courvoisier VS Cognac" data-price="39.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                Courvoisier VS Cognac. ($39.99)
+              </ul>
+              
+            </div>
+          </div>
+
+          <div class="photoitem" data-title="Scotch Whisky Glenfiddich 12-Year-Old Single Malt Scotch Johnnie Walker Black Label Scotch">
+            <div class="photo">
+              <img src="pics/Menu/pub-scotch-whisky.jpg">
+            </div>
+            <div class="photo-info">
+            <h3>Scotch Whisky (750 ml):</h3>
+            <ul>
+              <button type="button" onclick="addToCart(this)" data-name="Glenfiddich 12-Year-Old Single Malt Scotch" data-price="45.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              Glenfiddich 12-Year-Old Single Malt Scotch. ($45.99)
+            </ul>
+            <ul>
+              <button type="button" onclick="addToCart(this)" data-name="Johnnie Walker Black Label Scotch" data-price="39.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+              Johnnie Walker Black Label Scotch. ($39.99)
+            </ul>
+
+            </div>
+          </div>
+
+          <div class="photoitem" data-title="Rye Whiskey Bulleit Rye Woodford Reserve Rye">
+            <div class="photo">
+              <img src="pics/Menu/pub-rye-whiskey.jpg">
+            </div>
+            <div class="photo-info">
+                <h3>Rye Whiskey (750 ml):</h3>
+                <ul>
+                  <button type="button" onclick="addToCart(this)" data-name="Bulleit Rye" data-price="29.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                  Bulleit Rye. ($29.99)
+                </ul>
+                <ul>
+                  <button type="button" onclick="addToCart(this)" data-name="Woodford Reserve Rye" data-price="39.99"><img src="pics/icons/shopping-cart.256x237.png"></button>
+                  Woodford Reserve Rye. ($39.99)
+                </ul>
+                
+
+            </div>
+          </div>
+       
+
+        
+        </div>
+
+      </div>
+    </div>
+
+
+    <!--* Contact Us -->
+    <div class="menuContact">
+      <div class="contactUs" id="ContactUs">
+        <div class="generalContainer">
+          <h1>Keep In Touch</h1>
+
+          <div class="icon-grid">
+
+            <a class="item" href="https://maps.app.goo.gl/2KLFWWbg5y4mJ2WHA">
+              <div class="photo">
+                <img src="pics/icons/location.512x512.png">
+              </div>
+              <div class="info">
+                <p>Discover the heartbeat of our pub, nestled in Fanar.</p>
+              </div>
+            </a>
+
+            <a class="item" href="tel:+961********">
+              <div class="photo">
+                <img src="pics/icons/phone.512x512.png">
+              </div>
+              <div class="info">
+                <p>Ring in the good times! Reach us at +961********.</p>
+              </div>
+            </a>
+
+            <a class="item" href="mailto:ulfs2@ul.edu.lb">
+              <div class="photo">
+                <img src="pics/icons/mail.512x512.png">
+              </div>
+              <div class="info">
+                <p>Let the conversation begin! Drop us a line at ulfs2@ul.edu.lb for all your inquiries.</p>
+              </div>
+            </a>
+
+            <a class="item" href="https://wa.me/961********">
+              <div class="photo">
+                <img src="pics/icons/whatsapp.509x512.png">
+              </div>
+              <div class="info">
+                <p>Cheers to instant connections! Hit us up on WhatsApp at +961********.</p>
+              </div>
+            </a>
+
+            <a class="item" href="https://instagram.com">
+              <div class="photo">
+                <img src="pics/icons/Instagram.512x512.png">
+              </div>
+              <div class="info">
+                <p>Sip, snap, share! Follow us on Instagram @Savantika_Fanar.</p>
+              </div>
+            </a>
+
+            <a class="item" href="https://tiktok.com">
+              <div class="photo">
+                <img src="pics/icons/tiktok.425x512.png">
+              </div>
+              <div class="info">
+                <p>Spill the tea, make it a TikTok spree! Follow us on TikTok @Savantika_Fanar.</p>
+              </div>
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+    
+    <script src="MenuScript.js"></script>
+  </body>
+</html>
